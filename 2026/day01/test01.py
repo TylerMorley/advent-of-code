@@ -20,3 +20,11 @@ class PartOne(unittest.TestCase):
        
         expected = 186276
         self.assertEqual(top_three, expected)
+
+class PartTwo(unittest.TestCase):
+    def test_getBottomThree(self):
+        counted_ids = [[57, 6], [43, 5], [76, 4], [78, 3], [45, 2], [55, 1]]
+        bottom_three = day01.getBottomThree(counted_ids)
+
+        expected = 193050
+        self.assertEqual(expected, bottom_three)
