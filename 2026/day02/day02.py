@@ -25,12 +25,21 @@ def maxDistance(color, program):
 
     return longest
 
-def calcDistance(program):
+def calcDistance(program, long_mode=False):
     distance = 0
-    cur = 'r'
-    for instr in program:
-        distance += getDistance(cur, instr)
-        cur = instr
+    if not long_mode:
+        cur = 'r'
+        for instr in program:
+            distance += getDistance(cur, instr)
+            cur = instr
+
+    else:
+        prog = list(program)
+        color = 'r'
+        while len(prog) > 0:
+            color, dist = maxDistance(color, prog)
+            distance += dist
+            prog.remove(color)
 
     return distance
 
@@ -39,3 +48,7 @@ if __name__ == '__main__':
     program = getInput(filename)
     distance = calcDistance(program)
     print(f'Part 1: {distance}')
+
+    long_mode = True
+    distance_2 = calcDistance(program, long_mode)
+    print(f'Part 2: {distance_2}')

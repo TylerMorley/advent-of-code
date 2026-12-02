@@ -40,3 +40,29 @@ class PartOne(unittest.TestCase):
         program_4 = 'vvvvvv'
         distance = day02.calcDistance(program_4)
         self.assertEqual(distance, 35)
+
+class PartTwo(unittest.TestCase):
+    def test_maxDistance(self):
+        current_pos = 'r'
+        program = 'rybryb'
+        color, distance = day02.maxDistance(current_pos, program)
+        self.assertEqual(color, 'r')
+        self.assertEqual(distance, 6)
+        
+    def test_calcDistance_2(self):
+        long_mode = True
+        program = 'rybryb'
+        distance = day02.calcDistance(program, long_mode)
+        self.assertEqual(distance, 32)
+
+        program = 'vrvbvg'
+        distance = day02.calcDistance(program, long_mode)
+        self.assertEqual(distance, 33)
+
+        program = 'groovyyoyo'
+        distance = day02.calcDistance(program, long_mode)
+        self.assertEqual(distance, 55)
+        
+        program = 'roygbvroygbvroygbv'
+        distance = day02.calcDistance(program, long_mode)
+        self.assertEqual(distance, 103)
