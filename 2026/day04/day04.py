@@ -4,6 +4,12 @@ def getInput(filename):
     with open(filename) as f:
         return [x.strip() for x in list(f)]
 
+def createLongBarcode(barcodes):
+    long_barcode = ''
+    for barcode in barcodes:
+        long_barcode += barcode
+    return long_barcode
+
 def isAcceptableSequence(sequence, barcode):
     num_repeats = len(barcode) // len(sequence)
     remainder = len(barcode) % len(sequence)
@@ -61,3 +67,7 @@ if __name__ == '__main__':
     barcodes = getInput(filename)
     instructions = getRequiredInstructions(barcodes)
     print(f'Part 1: {instructions}')
+
+    long_barcode = [createLongBarcode(barcodes)]
+    instructions = getRequiredInstructions(long_barcode)
+    print(f'Part 2: {instructions}')
