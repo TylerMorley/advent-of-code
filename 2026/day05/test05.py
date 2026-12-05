@@ -107,3 +107,9 @@ class PartOne(unittest.TestCase):
         buttons = ['[9]', '[*9]', '[/2]', '[1->9]', '[oct]', '[bksp]']
         reachable_sum = day05.getReachableNumbers(buttons)
         self.assertEqual(reachable_sum, 4268)
+
+class PartTwo(unittest.TestCase):
+    def test_getAllReachableNumbers(self):
+        buttons = ['[9]', '[*9]', '[/2]', '[1->9]', '[oct]', '[bksp]']
+        reachable_sum = day05.getAllReachableNumbers(buttons)
+        self.assertEqual(reachable_sum, 35332647)

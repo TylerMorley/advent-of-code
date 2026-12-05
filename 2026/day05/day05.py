@@ -65,7 +65,23 @@ def getReachableNumbers(buttons):
 
     return sum(displays_reached)
 
+def getAllReachableNumbers(buttons):
+    displays_reached = [0]
+    current_displays = [0]
+    while len(current_displays) > 0:
+        new_displays = list(set(tryButtons(buttons, current_displays)))
+        novel_displays = [x for x in new_displays if x not in displays_reached]
+        novel_displays = [x for x in novel_displays if len(str(x)) <= 4]
+
+        current_displays = novel_displays
+        displays_reached += novel_displays
+
+    return sum(displays_reached)
+
 if __name__ == '__main__':
     buttons = getInput('input05.txt')
     reachable = getReachableNumbers(buttons)
     print(f'Part 1: {reachable}') 
+
+    all_reachable = getAllReachableNumbers(buttons)
+    print(f'Part 2: {all_reachable}')
